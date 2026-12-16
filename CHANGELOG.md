@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Monarch Money integration, created from the Gladys JavaScript template.
+- First version of the Monarch Money integration, created from the Gladys JavaScript template: a summary device (net worth, assets, liabilities, monthly income, expenses and savings) and one balance device per account, read from Monarch Money (cloud, read-only, session token).
+- Scene triggers `balance_changed` and `net_worth_changed`, scene action `refresh_data`, dashboard widget `finance_overview`, and a "Test the connection" button.
+- Descriptions and texts in English, French, German and Spanish, and a drawn cover image.
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera), the Open-Meteo example and their manifest entries, tests and documentation.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
 
 [Unreleased]: https://github.com/gboulvin/gladys-monarch-money/commits/main
