@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - First version of the Monarch Money integration, created from the Gladys JavaScript template: a summary device (net worth, assets, liabilities, monthly income, expenses and savings) and one balance device per account, read from Monarch Money (cloud, read-only, session token).
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
 
-[Unreleased]: https://github.com/gboulvin/gladys-monarch-money/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-monarch-money/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-monarch-money/releases/tag/v1.1.0
