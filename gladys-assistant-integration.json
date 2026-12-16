@@ -4,176 +4,352 @@
   "name": "Monarch Money",
   "description": {
     "en": "Monarch Money personal finance: account balances, net worth, cash flow",
-    "fr": "Intégration Monarch Money pour Gladys Assistant.",
-    "de": "Monarch Money-Integration für Gladys Assistant.",
-    "es": "Integración de Monarch Money para Gladys Assistant."
+    "fr": "Soldes des comptes, patrimoine net et flux de trésorerie de Monarch Money",
+    "de": "Kontostände, Nettovermögen und Cashflow aus Monarch Money in Gladys",
+    "es": "Saldos, patrimonio neto y flujo de caja de Monarch Money en Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-monarch-money:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-monarch-money/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Paste your Monarch Money session token. It is only used to read your accounts, never to change them.",
+        "fr": "Collez votre jeton de session Monarch Money. Il sert uniquement à lire vos comptes, jamais à les modifier.",
+        "de": "Füge dein Monarch-Money-Sitzungstoken ein. Es dient nur zum Lesen deiner Konten, nie zum Ändern.",
+        "es": "Pegue su token de sesión de Monarch Money. Solo sirve para leer sus cuentas, nunca para modificarlas."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.monarchmoney.com/",
+          "label": {
+            "en": "Monarch Money",
+            "fr": "Monarch Money",
+            "de": "Monarch Money",
+            "es": "Monarch Money"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "token",
+      "type": "secret",
+      "label": {
+        "en": "Session token",
+        "fr": "Jeton de session",
+        "de": "Sitzungstoken",
+        "es": "Token de sesión"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Token of your Monarch Money session (see the documentation to find it).",
+        "fr": "Jeton de votre session Monarch Money (voir la documentation pour le trouver).",
+        "de": "Token deiner Monarch-Money-Sitzung (siehe Dokumentation).",
+        "es": "Token de su sesión de Monarch Money (vea la documentación)."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often Monarch Money is read, in seconds (5 minutes minimum).",
+        "fr": "Fréquence de lecture de Monarch Money, en secondes (5 minutes minimum).",
+        "de": "Wie oft Monarch Money gelesen wird, in Sekunden (mindestens 5 Minuten).",
+        "es": "Frecuencia de lectura de Monarch Money, en segundos (mínimo 5 minutos)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 900,
+      "min": 300,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "balance_changed",
+      "label": {
+        "en": "Account balance changed",
+        "fr": "Solde d'un compte modifié",
+        "de": "Kontostand geändert",
+        "es": "Saldo de una cuenta modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The balance of a Monarch Money account went up or down.",
+        "fr": "Le solde d'un compte Monarch Money a augmenté ou baissé.",
+        "de": "Der Kontostand eines Monarch-Money-Kontos ist gestiegen oder gesunken.",
+        "es": "El saldo de una cuenta de Monarch Money subió o bajó."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Account or summary",
+            "fr": "Compte ou synthèse",
+            "de": "Konto oder Übersicht",
+            "es": "Cuenta o resumen"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "direction",
+          "type": "select",
+          "label": {
+            "en": "Direction",
+            "fr": "Sens",
+            "de": "Richtung",
+            "es": "Sentido"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "increase",
+              "label": {
+                "en": "Increase",
+                "fr": "Hausse",
+                "de": "Anstieg",
+                "es": "Aumento"
+              }
+            },
+            {
+              "value": "decrease",
+              "label": {
+                "en": "Decrease",
+                "fr": "Baisse",
+                "de": "Rückgang",
+                "es": "Disminución"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "account",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Account name",
+            "fr": "Nom du compte",
+            "de": "Kontoname",
+            "es": "Nombre de la cuenta"
+          }
+        },
+        {
+          "key": "balance",
+          "type": "number",
+          "label": {
+            "en": "New balance",
+            "fr": "Nouveau solde",
+            "de": "Neuer Kontostand",
+            "es": "Nuevo saldo"
+          }
+        },
+        {
+          "key": "previous_balance",
+          "type": "number",
+          "label": {
+            "en": "Previous balance",
+            "fr": "Solde précédent",
+            "de": "Voriger Kontostand",
+            "es": "Saldo anterior"
+          }
+        },
+        {
+          "key": "change",
+          "type": "number",
+          "label": {
+            "en": "Change",
+            "fr": "Variation",
+            "de": "Änderung",
+            "es": "Variación"
+          }
+        },
+        {
+          "key": "direction",
+          "type": "string",
+          "label": {
+            "en": "Direction (increase or decrease)",
+            "fr": "Sens (hausse ou baisse)",
+            "de": "Richtung (Anstieg oder Rückgang)",
+            "es": "Sentido (aumento o disminución)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "net_worth_changed",
+      "label": {
+        "en": "Net worth changed",
+        "fr": "Patrimoine net modifié",
+        "de": "Nettovermögen geändert",
+        "es": "Patrimonio neto modificado"
+      },
+      "description": {
+        "en": "Your total net worth went up or down.",
+        "fr": "Votre patrimoine net total a augmenté ou baissé.",
+        "de": "Dein gesamtes Nettovermögen ist gestiegen oder gesunken.",
+        "es": "Su patrimonio neto total subió o bajó."
+      },
+      "fields": [
+        {
+          "key": "direction",
+          "type": "select",
+          "label": {
+            "en": "Direction",
+            "fr": "Sens",
+            "de": "Richtung",
+            "es": "Sentido"
+          },
+          "options": [
+            {
+              "value": "increase",
+              "label": {
+                "en": "Increase",
+                "fr": "Hausse",
+                "de": "Anstieg",
+                "es": "Aumento"
+              }
+            },
+            {
+              "value": "decrease",
+              "label": {
+                "en": "Decrease",
+                "fr": "Baisse",
+                "de": "Rückgang",
+                "es": "Disminución"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "net_worth",
+          "type": "number",
+          "label": {
+            "en": "New net worth",
+            "fr": "Nouveau patrimoine net",
+            "de": "Neues Nettovermögen",
+            "es": "Nuevo patrimonio neto"
+          }
+        },
+        {
+          "key": "previous_net_worth",
+          "type": "number",
+          "label": {
+            "en": "Previous net worth",
+            "fr": "Patrimoine net précédent",
+            "de": "Voriges Nettovermögen",
+            "es": "Patrimonio neto anterior"
+          }
+        },
+        {
+          "key": "change",
+          "type": "number",
+          "label": {
+            "en": "Change",
+            "fr": "Variation",
+            "de": "Änderung",
+            "es": "Variación"
+          }
+        },
+        {
+          "key": "direction",
+          "type": "string",
+          "label": {
+            "en": "Direction (increase or decrease)",
+            "fr": "Sens (hausse ou baisse)",
+            "de": "Richtung (Anstieg oder Rückgang)",
+            "es": "Sentido (aumento o disminución)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh Monarch Money",
+        "fr": "Actualiser Monarch Money",
+        "de": "Monarch Money aktualisieren",
+        "es": "Actualizar Monarch Money"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read balances and cash flow now.",
+        "fr": "Lit les soldes et les flux maintenant.",
+        "de": "Liest Kontostände und Cashflow jetzt.",
+        "es": "Lee los saldos y el flujo de caja ahora."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "accounts",
+          "type": "number",
+          "label": {
+            "en": "Accounts read",
+            "fr": "Comptes lus",
+            "de": "Gelesene Konten",
+            "es": "Cuentas leídas"
+          }
+        },
+        {
+          "key": "net_worth",
+          "type": "number",
+          "label": {
+            "en": "Net worth",
+            "fr": "Patrimoine net",
+            "de": "Nettovermögen",
+            "es": "Patrimonio neto"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "finance_overview",
+      "label": {
+        "en": "Finance overview",
+        "fr": "Vue d'ensemble financière",
+        "de": "Finanzübersicht",
+        "es": "Resumen financiero"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Net worth, income, expenses and savings rate, with a refresh button.",
+        "fr": "Patrimoine net, revenus, dépenses et taux d'épargne, avec un bouton d'actualisation.",
+        "de": "Nettovermögen, Einnahmen, Ausgaben und Sparquote mit Aktualisieren-Schaltfläche.",
+        "es": "Patrimonio neto, ingresos, gastos y tasa de ahorro, con botón de actualización."
+      },
+      "icon": "landmark",
+      "action_timeout_seconds": 30
     }
   ]
 }
